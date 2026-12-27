@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. So far I've only written the models, so there's nothing to run yet.
+It's still in progress. So far I've written the models and the discounts, so there's nothing to run yet.
 
 ## What's in models.py
 
@@ -15,9 +15,19 @@ Prices are in cents, so 500 means 5.00. I used integers because floats can give 
 
 The models don't print anything or save files. They only keep the data and check that it makes sense, for example a quantity can't be 0. That's the S in SOLID (Single Responsibility).
 
+## What's in discounts.py
+
+- `NoDiscount` - takes nothing off
+- `PercentageDiscount` - takes off a percentage, from 0 to 100
+- `FixedDiscount` - takes off a fixed amount, but never more than the cart total
+- `BuyTwoGetOneFree` - every third item of the same product is free
+
+They all have the same `calculate(cart)` method, which returns how many cents to take off. To add a new discount I just write a new class and don't touch the old ones. That's the O in SOLID (Open/Closed).
+
 ## Example
 
 ```python
+from app.discounts import PercentageDiscount
 from app.models import Cart, Product
 
 pen = Product(1, "Pen", 500)
@@ -27,6 +37,7 @@ cart.add(pen, 2)
 cart.add(pen, 1)
 
 print(cart.total)  # 1500
+print(PercentageDiscount(10).calculate(cart))  # 150
 ```
 
 You need Python 3.9 or newer.
