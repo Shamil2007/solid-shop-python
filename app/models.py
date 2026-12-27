@@ -56,13 +56,9 @@ class Cart:
             total += item.subtotal
         return total
 
-class PaymentMethods(Enum):
-    CASH = 1
-    CREDIT_CART = 2
-
 class Status(Enum):
-    PAID = 1
-    REFUNDED = 2
+    PAID = "paid"
+    REFUNDED = "refunded"
 
 @dataclass()
 class Order:
@@ -71,5 +67,5 @@ class Order:
     total_before_discount: int
     discount: int
     final_total: int
-    payment_method: PaymentMethods
-    status: Status
+    payment_method: str
+    status: Status = Status.PAID
