@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. So far I've written the models and the discounts, so there's nothing to run yet.
+It's still in progress. So far I've written the models, discounts and payments, so there's nothing to run yet.
 
 ## What's in models.py
 
@@ -23,6 +23,18 @@ The models don't print anything or save files. They only keep the data and check
 - `BuyTwoGetOneFree` - every third item of the same product is free
 
 They all have the same `calculate(cart)` method, which returns how many cents to take off. To add a new discount I just write a new class and don't touch the old ones. That's the O in SOLID (Open/Closed).
+
+## What's in payments.py
+
+- `CardPayment` - can pay and refund
+- `WalletPayment` - can pay and refund. It has a balance, and the payment fails if there isn't enough money
+- `CashPayment` - paid on delivery, can't be refunded
+
+No real money is involved, they just print a message.
+
+Paying and refunding are two separate abstract classes, `PaymentMethod` and `Refundable`. Cash only uses the first one, so it doesn't need a fake `refund` method that does nothing. That's the I in SOLID (Interface Segregation).
+
+Every payment method has the same `pay(amount)`, which returns `True` or `False`, so the checkout can use any of them in the same way. That's the L (Liskov Substitution).
 
 ## Example
 
