@@ -45,7 +45,7 @@ class WalletPayment(PaymentMethod, Refundable):
         return False
 
     def refund(self, amount: int) -> bool:
-        if amount > 0:
+        if amount >= 0:
             self.balance += amount
             print(f"Wallet refunded: {amount} cents")
             return True
