@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. So far I've written the models, discounts, payments and repositories, so there's nothing to run yet.
+It's still in progress. So far I've written the models, discounts, payments, repositories and notifications, so there's nothing to run yet.
 
 ## What's in models.py
 
@@ -44,6 +44,15 @@ Every payment method has the same `pay(amount)`, which returns `True` or `False`
 Both have the same three methods: `save`, `find_by_id` and `list_all`. Saving an order with an id that already exists replaces the old one, which is needed for refunds.
 
 They both follow the abstract class `OrderRepository`. The checkout code (not written yet) will only depend on that class, so it won't know or care where the orders are stored. That's the D in SOLID (Dependency Inversion).
+
+## What's in notifier.py
+
+- `EmailNotifier` - sends the confirmation by email
+- `SmsNotifier` - sends the confirmation by SMS
+
+Nothing is really sent, they just print the message. Both check the email address or phone number when they are created, so a wrong one gives an error right away.
+
+They both have the same `send(order)` method from the abstract class `Notifier`. If I want to add another way to notify people later, I can write a new class and leave these two alone.
 
 ## Example
 
