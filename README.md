@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. The checkout and refunds work, but I haven't written the menu yet, so for now you can only use it from code.
+It's still in progress. The menu is written, but `main.py` isn't yet, so for now you can only use it from code.
 
 ## What's in models.py
 
@@ -63,6 +63,12 @@ They both have the same `send(order)` method from the abstract class `Notifier`.
 - `list_orders` - returns all saved orders
 
 It gets the repository, the notifier and the payment methods from outside and only knows their abstract classes. So I can use the in-memory repository in tests and the JSON one in the real app without changing this file.
+
+## What's in cli.py
+
+`Cli` is the menu. You can view products, add them to the cart or remove them, check out, view your orders and refund one.
+
+It only asks questions and shows results. The rules are in the other files: when something is wrong they raise a `ValueError`, and the menu shows it as a message instead of crashing. If a payment fails, the cart stays as it was, so you can try another payment method.
 
 ## Example
 
