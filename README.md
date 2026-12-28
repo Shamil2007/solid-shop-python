@@ -1,8 +1,16 @@
 # solid-shop-python
 
-A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
+A small shop that runs in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. The menu is written, but `main.py` isn't yet, so for now you can only use it from code.
+The shop works now. The only thing left is the tests.
+
+## How to run
+
+```
+python main.py
+```
+
+Run it from the project's main folder. You need Python 3.10 or newer, and there's nothing to install. Orders are saved in `orders.json`.
 
 ## What's in models.py
 
@@ -92,5 +100,3 @@ print(order.final_total)  # 1350
 service.refund(order.id)
 print(order.status.value)  # refunded
 ```
-
-You need Python 3.10 or newer.
