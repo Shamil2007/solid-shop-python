@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. So far I've written the models, discounts and payments, so there's nothing to run yet.
+It's still in progress. So far I've written the models, discounts, payments and repositories, so there's nothing to run yet.
 
 ## What's in models.py
 
@@ -36,6 +36,15 @@ Paying and refunding are two separate abstract classes, `PaymentMethod` and `Ref
 
 Every payment method has the same `pay(amount)`, which returns `True` or `False`, so the checkout can use any of them in the same way. That's the L (Liskov Substitution).
 
+## What's in repositories.py
+
+- `InMemoryOrderRepository` - keeps orders in a dictionary, so they are gone when the program stops. I'll use it for tests
+- `JsonOrderRepository` - saves orders to a JSON file, so they are still there next time
+
+Both have the same three methods: `save`, `find_by_id` and `list_all`. Saving an order with an id that already exists replaces the old one, which is needed for refunds.
+
+They both follow the abstract class `OrderRepository`. The checkout code (not written yet) will only depend on that class, so it won't know or care where the orders are stored. That's the D in SOLID (Dependency Inversion).
+
 ## Example
 
 ```python
@@ -52,4 +61,4 @@ print(cart.total)  # 1500
 print(PercentageDiscount(10).calculate(cart))  # 150
 ```
 
-You need Python 3.9 or newer.
+You need Python 3.10 or newer.
