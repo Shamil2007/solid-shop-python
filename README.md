@@ -2,7 +2,7 @@
 
 A small shop that will run in the terminal. I'm building it to practice the SOLID principles in plain Python, without any frameworks.
 
-It's still in progress. So far I've written the models, discounts, payments, repositories and notifications, so there's nothing to run yet.
+It's still in progress. The checkout and refunds work, but I haven't written the menu yet, so for now you can only use it from code.
 
 ## What's in models.py
 
@@ -43,7 +43,7 @@ Every payment method has the same `pay(amount)`, which returns `True` or `False`
 
 Both have the same three methods: `save`, `find_by_id` and `list_all`. Saving an order with an id that already exists replaces the old one, which is needed for refunds.
 
-They both follow the abstract class `OrderRepository`. The checkout code (not written yet) will only depend on that class, so it won't know or care where the orders are stored. That's the D in SOLID (Dependency Inversion).
+They both follow the abstract class `OrderRepository`. The checkout code only depends on that class, so it doesn't know or care where the orders are stored. That's the D in SOLID (Dependency Inversion).
 
 ## What's in notifier.py
 
@@ -54,20 +54,37 @@ Nothing is really sent, they just print the message. Both check the email addres
 
 They both have the same `send(order)` method from the abstract class `Notifier`. If I want to add another way to notify people later, I can write a new class and leave these two alone.
 
+## What's in order_service.py
+
+`OrderService` connects everything else:
+
+- `checkout` - works out the discount, takes the payment, saves the order and sends the confirmation. If the cart is empty or the payment fails, nothing is saved or sent
+- `refund` - gives the money back and marks the order as refunded. It doesn't work for cash orders or orders that were already refunded
+- `list_orders` - returns all saved orders
+
+It gets the repository, the notifier and the payment methods from outside and only knows their abstract classes. So I can use the in-memory repository in tests and the JSON one in the real app without changing this file.
+
 ## Example
 
 ```python
 from app.discounts import PercentageDiscount
 from app.models import Cart, Product
+from app.notifier import EmailNotifier
+from app.order_service import OrderService
+from app.payments import CardPayment
+from app.repositories import InMemoryOrderRepository
 
-pen = Product(1, "Pen", 500)
+card = CardPayment()
+service = OrderService(InMemoryOrderRepository(), EmailNotifier("ali@example.com"), [card])
 
 cart = Cart()
-cart.add(pen, 2)
-cart.add(pen, 1)
+cart.add(Product(1, "Pen", 500), 3)
 
-print(cart.total)  # 1500
-print(PercentageDiscount(10).calculate(cart))  # 150
+order = service.checkout(cart, PercentageDiscount(10), card)
+print(order.final_total)  # 1350
+
+service.refund(order.id)
+print(order.status.value)  # refunded
 ```
 
 You need Python 3.10 or newer.
